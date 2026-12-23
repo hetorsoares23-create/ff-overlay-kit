@@ -1,0 +1,7 @@
+bin/
+.buildozer/
+__pycache__/
+*.pyc
+*.apk
+*.keystore
+.env
