@@ -27,6 +27,19 @@ jobs:
             cmake libffi-dev libssl-dev automake
           sudo apt-get install -y libtinfo5 || sudo apt-get install -y libtinfo6
 
+      - name: Preinstall stable build-tools
+        run: |
+          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_ROOT"
+          # Instala o cmdline-tools se ainda não existir
+          if [ ! -d "$SDK_ROOT/cmdline-tools/latest" ]; then
+            mkdir -p "$SDK_ROOT/cmdline-tools"
+            wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O /tmp/cmdline-tools.zip
+            unzip -q /tmp/cmdline-tools.zip -d "$SDK_ROOT/cmdline-tools"
+            mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+          fi
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" "build-tools;37.0.0" || true
+
       - name: Install buildozer
         run: |
           pip install --upgrade pip
